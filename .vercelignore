@@ -1,0 +1,7 @@
+.tmp
+docs
+dist
+tests
+*.zip
+
+blender

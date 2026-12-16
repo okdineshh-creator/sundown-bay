@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#140f22" />
+    <title>Support me · Sundown Bay</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23ff8973'/%3E%3Cpath d='M2 17h28M2 22h28M2 27h28' stroke='%232a143b' stroke-width='3'/%3E%3C/svg%3E" />
+    <style>
+      @font-face {
+        font-family: Yellowtail;
+        src: url('/support/yellowtail-latin-400-normal.woff2') format('woff2');
+        font-display: swap;
+      }
+      @font-face {
+        font-family: Barlow;
+        src: url('/support/barlow-latin-600-normal.woff2') format('woff2');
+        font-weight: 600;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Barlow Condensed';
+        src: url('/support/barlow-condensed-latin-700-normal.woff2') format('woff2');
+        font-weight: 700;
+        font-display: swap;
+      }
+      * { box-sizing: border-box; }
+      :root {
+        --gold: #ffd48c;
+        --ink: #140f22;
+        color: #fff8ee;
+        background: var(--ink);
+        font: 600 100%/1.5 Barlow, system-ui, sans-serif;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100svh;
+        position: relative;
+        isolation: isolate;
+        background:
+          linear-gradient(90deg, var(--ink) 8%, #140f22f2 23%, #140f22b5 41%, transparent 66%),
+          linear-gradient(180deg, #130c20b5, transparent 24%, transparent 75%, #0a071342);
+      }
+      body::before {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        inset: 0 0 0 23%;
+        background: url('/support/night.webp') 44% 50% / cover;
+        mask-image: linear-gradient(to right, transparent 0, #0004 20%, black 55%);
+        opacity: .95;
+      }
+      header, .brand, .actions, .button, #return {
+        display: flex;
+        align-items: center;
+      }
+      header {
+        justify-content: space-between;
+        gap: 1rem;
+        padding: clamp(1rem, 5vh, 3.5rem) 5vw;
+      }
+      .brand {
+        gap: .8rem;
+        font: 400 clamp(1.6rem, 2.35vw, 2.5rem)/1 Yellowtail, cursive;
+        white-space: nowrap;
+      }
+      .brand svg { width: 2.4rem; color: var(--gold); }
+      a { color: inherit; }
+      #return, .button {
+        font: 700 1rem/1.2 'Barlow Condensed', sans-serif;
+        text-transform: uppercase;
+        letter-spacing: .09em;
+        min-height: 3rem;
+        text-decoration: none;
+        gap: .6rem;
+        justify-content: center;
+      }
+      #return {
+        text-shadow: 0 1px 5px #090411;
+        background: #130f20ad;
+        padding: .75rem 1rem;
+        border-radius: .25rem;
+      }
+      #return:hover, #email:hover { color: var(--gold); }
+      :focus-visible { outline: 3px solid #7bfbd3; outline-offset: 5px; }
+      main {
+        margin-block: auto;
+        padding: 2rem 5vw 6vh 8vw;
+        width: min(57%, 45rem);
+      }
+      h1 {
+        margin: 0;
+        font: 400 clamp(4rem, 8vw, 8rem)/1.18 Yellowtail, cursive;
+        color: var(--gold);
+        text-shadow: 0 .05em .55em #ff665244;
+      }
+      p { margin: 0; }
+      .intro {
+        margin-block: 1.45rem 2.4rem;
+        max-width: 25rem;
+        font-size: clamp(1.075rem, 1.44vw, 1.32rem);
+        line-height: 1.55;
+        text-wrap: pretty;
+        color: #f2e8ed;
+      }
+      #email {
+        font-size: clamp(1.22rem, 1.75vw, 1.5rem);
+        text-decoration: none;
+        overflow-wrap: anywhere;
+        user-select: all;
+      }
+      .actions {
+        flex-wrap: wrap;
+        margin-top: 1rem;
+        gap: .75rem;
+      }
+      .button {
+        min-height: 3.3rem;
+        padding: .85rem 1.4rem;
+        cursor: pointer;
+        text-shadow: none;
+        border: 1px solid #ffffff70;
+        background: #150f22a6;
+        color: inherit;
+        border-radius: .22rem;
+      }
+      .button svg, #return svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.8; }
+      .primary { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+      .button:hover { background: #fff; color: var(--ink); border-color: #fff; }
+      #result { color: #7bfbd3; margin-top: .6rem; min-height: 1.5em; }
+      @media (max-width: 805px) {
+        main { padding-left: 5vw; width: 62%; }
+        .button { padding-inline: 1rem; }
+      }
+      @media (max-width: 660px), (max-aspect-ratio: 4/5) {
+        body { background: var(--ink); }
+        body::before {
+          inset: 0 0 auto;
+          height: 66%;
+          background-position: 49% 65%;
+          mask-image: linear-gradient(to bottom, #0009, #000 20%, #000c 44%, #0002 75%, transparent);
+        }
+        main {
+          margin: auto 0 0;
+          width: 100%;
+          padding: 20vh 6vw 2vh;
+          text-shadow: 0 .08rem .7rem #100919;
+        }
+        .intro { margin: 1rem 0 1.65rem; }
+        h1 { font-size: clamp(3.8rem, 16vw, 6rem); text-shadow: 0 .1rem 1rem #100919; }
+        .brand { text-shadow: 0 .08rem .45rem #100919; gap: .4rem; font-size: 1.45rem; }
+        .brand svg { width: 1.7rem; }
+        #return { font-size: .85rem; gap: .25rem; padding-inline: .5rem; }
+        .actions { gap: .55rem; }
+        .button { flex: 1 auto; font-size: .925rem; padding-inline: .7rem; }
+      }
+      @media (max-height: 500px) {
+        header { padding-block: .65rem; }
+        main { padding-block: .65rem; }
+        h1 { font-size: 3.5rem; }
+        .intro { margin: .5rem 0 .8rem; }
+        .actions { margin-top: .6rem; }
+      }
+      @media (max-height: 500px) and (max-width: 660px) {
+        body::before { opacity: .34; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg aria-hidden="true" viewBox="0 0 46 46">
+          <path d="M23 2 44 23 23 44 2 23Z" fill="#26132cc9" stroke="currentColor" stroke-width="2" />
+          <path fill="currentColor" d="M12 23a11 11 0 0 1 22 0Zm1 2h20l-2 3H15Zm4 5h12l-3 3h-6Z" />
+        </svg>
+        Sundown Bay
+      </div>
+      <a href="/" id="return">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" /></svg>
+        Back to game
+      </a>
+    </header>
+    <main>
+      <h1>Support me</h1>
+      <p class="intro">Thanks for playing Sundown Bay. Tell me how your run went, what you’d change, or how you’d like to help.</p>
+      <a id="email" href="mailto:okdineshh@gmail.com">okdineshh@gmail.com</a>
+      <div class="actions">
+        <a class="button primary" href="mailto:okdineshh@gmail.com?subject=Sundown%20Bay">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <rect x="2" y="5" width="20" height="14" rx="2" />
+            <path d="m3 6 9 7 9-7" />
+          </svg>
+          Email me
+        </a>
+        <button class="button" type="button" id="copy">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <rect x="8" y="8" width="13" height="13" rx="2" />
+            <path d="M16 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1" />
+          </svg>
+          Copy email
+        </button>
+      </div>
+      <p role="status" id="result"></p>
+    </main>
+    <script>
+      const email = document.getElementById('email');
+      const result = document.getElementById('result');
+      document.getElementById('copy').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(email.textContent);
+          result.textContent = 'Email address copied.';
+        } catch {
+          const selection = window.getSelection();
+          selection.selectAllChildren(email);
+          result.textContent = 'Email selected. Use your device’s Copy command.';
+        }
+      });
+
+      // A pause-menu link opens this page in a second tab. Leave the running game intact.
+      const fromGame = document.referrer && new URL(document.referrer).origin === location.origin;
+      document.getElementById('return').addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !fromGame) return;
+        event.preventDefault();
+        if (history.length > 1) history.back();
+        else {
+          window.close();
+          setTimeout(() => location.assign('/'), 200);
+        }
+      });
+    </script>
+  </body>
+</html>
